@@ -1,0 +1,21 @@
+Nâng cấp phiên bản Java (JDK)
+Vấn đề: Tệp cũ sử dụng Java 1.8 (Java 8). Tuy nhiên, Hibernate 6.x và Logback 1.4.x yêu cầu môi trường thực thi tối thiểu là Java 11.
+
+Giải pháp: Tôi đã nâng cấp lên Java 17 (phiên bản LTS). Điều này đảm bảo tính ổn định và tận dụng được các tính năng mới của ngôn ngữ.
+
+Thay thế JUnit 4 bằng JUnit 5 (Jupiter)
+Tôi đã loại bỏ hoàn toàn junit:junit:4.10.
+
+Thêm junit-jupiter-api và junit-jupiter-engine. Điều này cho phép bạn sử dụng các annotation mới như @Test (từ package org.junit.jupiter.api) thay vì annotation cũ của JUnit 4.
+
+Thêm maven-surefire-plugin phiên bản mới nhất để Maven nhận diện và thực thi các bài kiểm thử JUnit 5.
+
+Tích hợp Logging và ORM
+Logback Classic 1.4.11: Tự động bao gồm slf4j-api. Điều này giúp bạn thay thế System.out.println bằng logger.info() hoặc logger.debug(), hỗ trợ xuất log ra tệp hoặc định dạng JSON trong tương lai.
+
+Hibernate Core 6.2.0.Final: Chuyển đổi từ javax.persistence sang jakarta.persistence (đây là thay đổi lớn trong cộng đồng Java EE/Jakarta EE).
+
+Giải quyết xung đột tiềm ẩn
+MySQL Connector: Tôi đã cập nhật từ mysql-connector-java (5.1.30) lên mysql-connector-j (8.0.33). Phiên bản cũ không tương thích tốt với Java 17 và Hibernate 6.
+
+Dependencies khác: Các thư viện như Guava và Jackson được nâng cấp lên các phiên bản ổn định hơn để tránh các lỗ hổng bảo mật và xung đột về bytecode với Java mới.

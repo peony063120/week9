@@ -1,0 +1,13 @@
+Việc chọn cấp độ log (Logging Levels) đúng giúp ta lọc thông tin hiệu quả khi hệ thống gặp sự cố mà không làm đầy ổ cứng bằng các thông tin rác.:
+ERROR
+    - Lỗi runtime, ngoại lệ (Exceptions), thất bại trong giao dịch tiền tệ.
+    - Cần được thông báo ngay lập tức vì ảnh hưởng trực tiếp đến người dùng.
+WARN
+    - Các tham số không hợp lệ, nỗ lực đăng nhập sai, số dư thấp.
+    - Hệ thống vẫn chạy nhưng có dấu hiệu bất thường cần theo dõi.
+INFO
+    - Tạo tài khoản thành công, nạp tiền thành công, bắt đầu/kết thúc ca làm việc.
+    - Theo dõi luồng nghiệp vụ chính của hệ thống BankSystem.
+DEBUG
+    - Chi tiết thay đổi biến số, các bước trung gian trong thuật toán tính lãi suất.
+    - Chỉ dùng khi cần tìm lỗi trong môi trường phát triển (Dev/Staging).
